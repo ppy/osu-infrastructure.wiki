@@ -59,5 +59,5 @@ cat - > /mountpoint/coredump
 6. `kill -SEGV <pid>` where pid is pid from the host, not from the container namespace! run `ps -aux` or `top` from the host, not from the container shells!
 
 7. revert things back as they were; for `do-kube-1.21.11-do.1`:  
-`ulimit -c 0`
+`ulimit -c 0`  
 `echo "core" > /proc/sys/kernel/core_pattern`
