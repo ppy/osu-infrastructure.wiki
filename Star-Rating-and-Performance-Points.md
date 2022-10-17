@@ -1,4 +1,4 @@
-The `master` branch of repositories track ongoing developments, and may be newer than what is used for the live osu! systems. If looking to use the correct version for matching live star rating and performance points values, the correct versions are:
+The `master` branch of repositories tracks ongoing developments, and may be newer than what is used for the live osu! systems. If looking to use the correct version for matching live star rating and performance points values, the correct versions are:
 
 | repository | version |
 | --- | --- |
