@@ -7,3 +7,4 @@ The `master` branch of repositories track ongoing developments, and may be newer
 | `osu-tools` | [2022.1017.0](https://github.com/ppy/osu-tools/releases/tag/2022.1017.0) |
 | `osu-performance` | [2022.929.0](https://github.com/ppy/osu-performance/releases/tag/2022.929.0) |
 | `osu-beatmap-difficulty-lookup-cache` | [2022.1017.0](https://github.com/ppy/osu-beatmap-difficulty-lookup-cache/releases/tag/2022.1017.0) |
+| `osu-queue-score-statistics` | [2022.1017.0](https://github.com/ppy/osu-queue-score-statistics/releases/tag/2022.1017.0) |
