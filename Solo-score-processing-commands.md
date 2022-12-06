@@ -33,7 +33,11 @@ docker run \
 pppy/osu-elastic-indexer:latest-dev queue
 ```
 
-## Re-index all `solo_scores` to elasticsearch
+## Re-queue all `solo_scores` for elasticsearch reindexing
+
+This will iterate over all currently available `solo_scores` and push them to the `score-index-{SCHEMA}` redis queue for reindexing.
+
+- This operates very fast, and as such it is important to have a queue processor in place that can keep up with the queueing. Of note, safeties exist to stop queueing new items after a certain point.
 
 ```sh
 docker run \
