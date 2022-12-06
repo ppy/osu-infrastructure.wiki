@@ -49,3 +49,13 @@ pppy/osu-elastic-indexer:latest-dev all
 ## Upgrade all `solo_scores` to the latest computationally correct version
 
 This command reprocesses statically calculated values (currently `total_score` and `accuracy`) using the latest formula.
+
+- Does **not** queue upgraded scores for elasticsearch indexing (this needs to be performed manually as a follow-up step).
+
+```sh
+docker run \
+--network=host --rm -it \
+-e DB_HOST=db \
+-e DB_USER=next \
+pppy/osu-queue-score-pump:latest-dev queue upgrade-scores
+```
