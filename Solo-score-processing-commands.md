@@ -15,3 +15,37 @@ docker run \
 -e DB_USER=next \
 pppy/osu-queue-score-pump:latest-dev queue import-high-scores -r0
 ```
+
+## Index incoming lazer-first scores queue
+
+This will watch the `score-statistics` queue on redis for scores which have completed processing, and queue for elasticsearch indexing.
+
+Currently this is being run manually, but eventually needs to be deployed to kubernetes. Of note, the `SCHEMA` needs to be specified manually at the moment. This needs to be updated to use `GetActiveSchemas()`.
+
+```sh
+docker run \
+--network="host" --rm -it \
+-e DB_HOST=db \
+-e DB_USER=next \
+-e "ES_HOST=http://localhost:9200"
+-e "REDIS_HOST=redis"
+-e SCHEMA=9
+pppy/osu-elastic-indexer:latest-dev queue
+```
+
+## Re-index all `solo_scores` to elasticsearch
+
+```sh
+docker run \
+--network="host" --rm -it \
+-e DB_HOST=db \
+-e DB_USER=next \
+-e "ES_HOST=http://localhost:9200"
+-e "REDIS_HOST=redis"
+-e SCHEMA=9
+pppy/osu-elastic-indexer:latest-dev all
+```
+
+## Upgrade all `solo_scores` to the latest computationally correct version
+
+This command reprocesses statically calculated values (currently `total_score` and `accuracy`) using the latest formula.
