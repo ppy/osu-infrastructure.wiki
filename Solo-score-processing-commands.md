@@ -5,6 +5,7 @@ This is a collection of commands which are used for manually importing, migratin
 This will run over all scores for the specified ruleset and insert any missing rows into `solo_scores`, `solo_scores_performance`, `solo_scores_legacy_id_map`.
 
 - Does **not** queue imported scores for elasticsearch indexing (this needs to be performed manually as a follow-up step).
+- Skips over any already-present scores, based on `legacy_id_map` entries.
 - Runs as fast as possible but rate limits to avoid replication slave latency (based on `slave_latency` in `osu_counts`, as reported by `web-10`)
 
 ```sh
