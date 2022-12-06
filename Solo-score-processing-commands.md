@@ -10,7 +10,7 @@ This will run over all scores for the specified ruleset and insert any missing r
 
 ```sh
 docker run \
---network="host" --rm -it \
+--network=host --rm -it \
 -e DB_HOST=db \
 -e DB_USER=next \
 pppy/osu-queue-score-pump:latest-dev queue import-high-scores -r0
@@ -24,12 +24,12 @@ Currently this is being run manually, but eventually needs to be deployed to kub
 
 ```sh
 docker run \
---network="host" --rm -it \
+--network=host --rm -it \
 -e DB_HOST=db \
 -e DB_USER=next \
--e "ES_HOST=http://localhost:9200"
--e "REDIS_HOST=redis"
--e SCHEMA=9
+-e ES_HOST=http://localhost:9200 \
+-e REDIS_HOST=redis \
+-e SCHEMA=9 \
 pppy/osu-elastic-indexer:latest-dev queue
 ```
 
@@ -37,12 +37,12 @@ pppy/osu-elastic-indexer:latest-dev queue
 
 ```sh
 docker run \
---network="host" --rm -it \
+--network=host --rm -it \
 -e DB_HOST=db \
 -e DB_USER=next \
--e "ES_HOST=http://localhost:9200"
--e "REDIS_HOST=redis"
--e SCHEMA=9
+-e ES_HOST=http://localhost:9200 \
+-e REDIS_HOST=redis \
+-e SCHEMA=9 \
 pppy/osu-elastic-indexer:latest-dev all
 ```
 
