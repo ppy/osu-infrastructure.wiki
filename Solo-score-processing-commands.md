@@ -1,5 +1,7 @@
 This is a collection of commands which are used for manually importing, migrating and processing scores across MySQL, Redis and Elasticsearch.
 
+Make sure to pull the latest image version before running.
+
 ## Import high scores from `osu_scores_high` to `solo_scores`
 
 This will run over all scores for the specified ruleset and insert any missing rows into `solo_scores`, `solo_scores_performance`, `solo_scores_legacy_id_map`.
@@ -27,7 +29,6 @@ docker run \
 --network=host --rm -it \
 -e DB_HOST=db \
 -e DB_USER=next \
--e ES_HOST=http://localhost:9200 \
 -e REDIS_HOST=redis \
 -e SCHEMA=9 \
 pppy/osu-elastic-indexer:latest-dev queue
@@ -44,7 +45,6 @@ docker run \
 --network=host --rm -it \
 -e DB_HOST=db \
 -e DB_USER=next \
--e ES_HOST=http://localhost:9200 \
 -e REDIS_HOST=redis \
 -e SCHEMA=9 \
 pppy/osu-elastic-indexer:latest-dev all
