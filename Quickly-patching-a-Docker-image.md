@@ -48,7 +48,7 @@ exit
 4. Commit and push
 
 ```
-# In the case of osu-web, we have to make the image non-root again
+# In the case of osu-web, we have to make the image non-root again when committing
 docker commit -c "USER osuweb" 7f056be66b87 pppy/osu-web:yournewtag
 docker push pppy/osu-web:yournewtag
 ```
